@@ -1,0 +1,90 @@
+body {
+  background-image: radial-gradient(rgb(218, 0, 0), rgb(160, 0, 0));
+  min-height: 100vh; /* Ensures the gradient fills the whole screen */
+  margin: 0;
+}
+
+.x-mas-list {
+  background-color: darkgreen;
+  border-radius: 10px;
+  border: rgb(0, 65, 0) solid 5px;
+  color: rgb(87, 0, 0);
+  font-family: 'Courier New', Courier, monospace;
+  text-align: center;
+  align-items: center; /* Fixed typo: was 'items-align' */
+  padding: 20px;
+  margin: 150px auto; /* Centers the div horizontally */
+  width: 1000px;
+}
+
+.amazon-link {
+  display: inline-block; /* Required for transform: scale() to work on <a> tags */
+  transition: 0.5s;
+  color: darkgreen;
+  background-color: darkred;
+  border: 1px solid darkgreen;
+  border-radius: 5px;
+  padding: 5px 10px;
+  text-decoration: none;
+  
+}
+
+.amazon-link:hover {
+  color: darkred;
+  background-color: darkgreen;
+  border: 1px solid darkred;
+  transform: scale(1.5);
+}
+.amazon-link:active {
+  display: inline-block; /* Required for transform: scale() to work on <a> tags */
+  color: darkgreen;
+  background-color: darkred;
+  border: 1px solid darkgreen;
+  border-radius: 5px;
+  padding: 5px 10px;
+  text-decoration: none;
+  transform: scale(0.8);
+}
+body {
+  margin: 0;
+  background-color: #0b132b; /* Dark background so white dots are visible */
+}
+
+.snow-background {
+  position: fixed;
+  inset: 0;
+  pointer-events: none; /* Lets users click links/buttons underneath */
+  overflow: hidden;
+  z-index: -1; /* Places snow behind your main content */
+}
+
+.dot {
+  position: absolute;
+  top: -15px;
+  left: var(--left, 50%);
+  width: var(--size, 6px);
+  height: var(--size, 6px);
+  background-color: #ffffff;
+  border-radius: 50%;
+  opacity: 0.85;
+  animation: fall var(--duration, 10s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Optional: blur every 3rd dot for a sense of depth */
+.dot:nth-child(3n) {
+  filter: blur(1px);
+  opacity: 0.6;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(50vh) translateX(15px); /* Slight horizontal drift */
+  }
+  100% {
+    transform: translateY(105vh) translateX(-10px);
+  }
+}
